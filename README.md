@@ -1,6 +1,6 @@
 # Morfus
 
-Morfus is a browser-first gladiator RPG set in mythological Rome. Sprint 0 establishes the local Combat Lab workspace. Its root route currently displays the Lab shell.
+Morfus is a browser-first gladiator RPG set in mythological Rome. The Combat Lab at `/` currently shows a static 3D training arena with two procedural fighter stand-ins.
 
 ## Local development
 
@@ -22,6 +22,8 @@ Open the local URL printed by Vite, usually `http://localhost:5173/`. Stop the s
 | `pnpm preview` | Serve the current production build locally, usually at `http://localhost:4173/`. |
 
 The web app lives in `apps/web`. pnpm manages the workspace and Turborepo runs its tasks. The shared TypeScript configuration starts with ECMAScript libraries. The web app adds browser types, and its Vite configuration adds Node types.
+
+The arena needs WebGL2. Its fixed orthographic side camera fits both fighters as the canvas resizes. Standard quality caps the device pixel ratio at 1.5 and Low renders at 1. The page renders the scene on demand. All scenery and stand-ins are built from local geometry. See the [renderer decision](docs/adr/001-combat-lab-renderer.md) for the M1 checkpoint.
 
 ## Headless combat package
 

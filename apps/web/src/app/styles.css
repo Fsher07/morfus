@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #111216;
+  --color-stone-dark: #202228;
+  --color-gold: #d4af63;
+  --color-bronze: #9c7448;
+  --color-parchment: #ddd0b6;
+}
+
+:root {
+  color-scheme: dark;
+  color: var(--color-parchment);
+  background: radial-gradient(ellipse at top left, var(--color-stone-dark), var(--color-obsidian) 70%);
+}

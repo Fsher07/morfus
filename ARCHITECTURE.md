@@ -51,12 +51,11 @@ assets/
   source/
   exported/
   licenses/
-docs/
-  ARCHITECTURE.md
-  ROADMAP.md
-  BACKLOG.md
-  gdd/GDD-v1.0.md
-  adr/
+ARCHITECTURE.md
+ROADMAP.md
+BACKLOG.md
+gdd/GDD-v1.0.md
+docs/adr/
 .github/workflows/ci.yml
 pnpm-workspace.yaml
 pnpm-lock.yaml

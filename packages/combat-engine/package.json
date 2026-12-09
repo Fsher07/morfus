@@ -10,8 +10,9 @@
     }
   },
   "scripts": {
-    "typecheck": "eslint src && tsc --noEmit",
+    "typecheck": "eslint src && tsc --noEmit && tsc -p tsconfig.tests.json",
     "build": "tsc",
+    "test": "vitest run && pnpm run test:node",
     "test:node": "node --test tests/public-entry.test.mjs"
   },
   "dependencies": {
@@ -19,6 +20,9 @@
   },
   "devDependencies": {
     "@morfus/game-data": "workspace:*",
-    "typescript": "6.0.3"
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

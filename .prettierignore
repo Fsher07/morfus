@@ -1,0 +1,6 @@
+*.md
+pnpm-lock.yaml
+**/dist/
+**/.turbo/
+test-results/
+playwright-report/

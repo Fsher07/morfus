@@ -1,7 +1,15 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": [".node-version", "tsconfig.base.json", "packages/tsconfig.domain.json", "eslint.config.mjs"],
+  "globalDependencies": [
+    ".node-version",
+    "tsconfig.base.json",
+    "packages/tsconfig.domain.json",
+    "eslint.config.mjs"
+  ],
   "tasks": {
+    "@morfus/combat-engine#test": {
+      "dependsOn": ["build"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

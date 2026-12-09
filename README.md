@@ -20,6 +20,26 @@ Open the local URL printed by Vite, usually `http://localhost:5173/`. Stop the s
 | `pnpm typecheck` | Check the web app, its Vite configuration, and the domain packages with strict TypeScript. Domain checks also enforce import boundaries. |
 | `pnpm build` | Build the domain packages and the static site in `apps/web/dist/`. |
 | `pnpm preview` | Serve the current production build locally, usually at `http://localhost:4173/`. |
+| `pnpm format:check` / `pnpm format` | Check or format code and configuration with Prettier. |
+| `pnpm lint` | Lint the workspace, including React hooks and domain import boundaries. |
+| `pnpm test` | Run Vitest in Node and verify the built engine's public entry point with Node's test runner. |
+| `pnpm test:e2e` | Build the web app and run Chromium against its production preview at desktop and phone sizes. |
+
+## Run the CI checks locally
+
+From a clean checkout with the pinned tools, run the same checks as GitHub Actions.
+
+```sh
+pnpm install --frozen-lockfile --strict-peer-dependencies
+pnpm exec playwright install chromium
+pnpm check
+```
+
+Use `pnpm exec playwright install --with-deps chromium` on a fresh Linux runner to install Chromium's system libraries too. The browser tests start and stop their own preview on loopback port 4175. They verify a WebGL2 draw, the quality setting, page errors, and the fallback when WebGL2 is unavailable. Chromium uses software rendering for these checks.
+
+The [Actions workflow](.github/workflows/ci.yml) runs on pushes, pull requests and manual dispatch. Its Foundation checks job runs formatting, lint, type checks, engine tests, the build and browser smoke in order. A failing command stops the job.
+
+## Web app
 
 The web app lives in `apps/web`. pnpm manages the workspace and Turborepo runs its tasks. The shared TypeScript configuration starts with ECMAScript libraries. The web app adds browser types, and its Vite configuration adds Node types.
 

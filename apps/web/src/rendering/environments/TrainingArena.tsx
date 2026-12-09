@@ -1,5 +1,13 @@
 import { useEffect, useMemo } from 'react'
-import { BoxGeometry, ConeGeometry, CylinderGeometry, ExtrudeGeometry, RingGeometry, Shape, ShapeGeometry } from 'three'
+import {
+  BoxGeometry,
+  ConeGeometry,
+  CylinderGeometry,
+  ExtrudeGeometry,
+  RingGeometry,
+  Shape,
+  ShapeGeometry,
+} from 'three'
 import { GeometryBatch } from '../placeholderGeometry'
 
 const stone = '#bfa082'
@@ -41,7 +49,7 @@ function makeTrainingArena() {
   const bay = makeArcadeBay()
   for (let i = -7; i <= 7; i++) {
     const x = i * bayWidth
-    model.add(bay.clone(), '#c2a17d', x, 0.64, -4.80)
+    model.add(bay.clone(), '#c2a17d', x, 0.64, -4.8)
     const post = x - bayWidth / 2
     model.add(new BoxGeometry(0.46, 0.15, 0.55), limestone, post, 0.72, -4.17)
     model.add(new CylinderGeometry(0.15, 0.19, 1.07, 10), limestone, post, 1.32, -4.12)
@@ -65,7 +73,7 @@ function makeTrainingArena() {
   model.add(new BoxGeometry(33, 0.085, 0.79), '#a17357', 0, 2.51, -4.52)
 
   // A second row gives depth through the arch openings.
-  model.add(new BoxGeometry(40, 0.84, 0.8), '#b3a38e', 0, 0.40, -7.35)
+  model.add(new BoxGeometry(40, 0.84, 0.8), '#b3a38e', 0, 0.4, -7.35)
   for (const x of [-11.4, -8.1, -7.55, -4.1, -3.6, 0.7, 4.25, 4.92, 8.3, 11.1]) {
     const height = 2.05 + 0.38 * Math.cos(x)
     model.add(new ConeGeometry(0.39, height, 7), '#717e6b', x, 0.78 + height / 2, -8.1)

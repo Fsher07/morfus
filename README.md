@@ -17,11 +17,22 @@ Open the local URL printed by Vite, usually `http://localhost:5173/`. Stop the s
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm typecheck` | Check the web application and its Vite configuration with strict TypeScript. |
-| `pnpm build` | Type-check and build the static site in `apps/web/dist/`. |
+| `pnpm typecheck` | Check the web app, its Vite configuration, and the domain packages with strict TypeScript. Domain checks also enforce import boundaries. |
+| `pnpm build` | Build the domain packages and the static site in `apps/web/dist/`. |
 | `pnpm preview` | Serve the current production build locally, usually at `http://localhost:4173/`. |
 
 The web app lives in `apps/web`. pnpm manages the workspace and Turborepo runs its tasks. The shared TypeScript configuration starts with ECMAScript libraries. The web app adds browser types, and its Vite configuration adds Node types.
+
+## Headless combat package
+
+From the workspace root after installation, build the engine and its workspace dependencies, then run its public-entry smoke tests in Node.
+
+```sh
+pnpm exec turbo run build --filter=@morfus/combat-engine...
+pnpm --filter @morfus/combat-engine test:node
+```
+
+`@morfus/shared-types` defines the encounter reference. `@morfus/game-data` supplies a versioned training-guard fixture. `@morfus/combat-engine` accepts a reference and returns its encounter ID, content version, and rules version. Only the smoke tests depend on the authored fixture. Domain packages publish local ESM and TypeScript declaration entry points under their respective `dist/` directories.
 
 ## Project documents
 

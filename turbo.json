@@ -1,6 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": [".node-version", "tsconfig.base.json"],
+  "globalDependencies": [".node-version", "tsconfig.base.json", "packages/tsconfig.domain.json", "eslint.config.mjs"],
   "tasks": {
     "dev": {
       "cache": false,

@@ -10,7 +10,7 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 | --- | --- | --- | ---: | --- | --- |
 | MOR-001 | S0 | P0 | 7 | — | **Done.** Initialize repo and React/Vite workspace. Clean install and dev launch work with the lockfile, shared TS configuration and base stylesheet. |
 | MOR-002 | S0 | P0 | 10 | MOR-001 | Configure Three.js/R3F/Drei and the first scene. Arena and readable side camera render in a standalone web build. |
-| MOR-003 | S0 | P0 | 4 | MOR-001 | Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
+| MOR-003 | S0 | P0 | 4 | MOR-001 | **Testing.** Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
 | MOR-004 | S0 | P0 | 4 | MOR-001, MOR-003 | Add lint, type check, Vitest, build, and CI. A clean checkout runs the checks and a deliberately failing fixture blocks CI during setup verification. |
 | MOR-005 | S1 | P0 | 9 | MOR-001 | Shortlist assets and inspect a licensed humanoid rig and animation set in Blender. Record license, fit, dependencies and known limitations. |
 | MOR-006 | S1 | P0 | 8 | MOR-002, MOR-005 | Normalize and export the rig, then load its GLB. Model faces correctly, matches arena scale and can be instantiated twice. |

@@ -10,7 +10,7 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 | --- | --- | --- | ---: | --- | --- |
 | MOR-001 | S0 | P0 | 7 | — | **Done.** Initialize repo and React/Vite workspace. Clean install and dev launch work with the lockfile, shared TS configuration and base stylesheet. |
 | MOR-002 | S0 | P0 | 10 | MOR-001 | Configure Three.js/R3F/Drei and the first scene. Arena and readable side camera render in a standalone web build. |
-| MOR-003 | S0 | P0 | 4 | MOR-001 | **Testing.** Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
+| MOR-003 | S0 | P0 | 4 | MOR-001 | **Done.** Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
 | MOR-004 | S0 | P0 | 4 | MOR-001, MOR-003 | Add lint, type check, Vitest, build, and CI. A clean checkout runs the checks and a deliberately failing fixture blocks CI during setup verification. |
 | MOR-005 | S1 | P0 | 9 | MOR-001 | Shortlist assets and inspect a licensed humanoid rig and animation set in Blender. Record license, fit, dependencies and known limitations. |
 | MOR-006 | S1 | P0 | 8 | MOR-002, MOR-005 | Normalize and export the rig, then load its GLB. Model faces correctly, matches arena scale and can be instantiated twice. |
@@ -35,6 +35,8 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 **Combat Lab allocation** 25 hours per sprint, 175 hours total. Start with MOR-001 through MOR-004 and the licensed asset shortlist. Validate V-01, V-02 and V-08 against the [GDD register](gdd/GDD-v1.0.md#10-prototype-validation-register).
 
 **MOR-001 acceptance · 9 December 2026.** On Windows x64, a fresh clone of `954017d` installed from an empty pnpm store with Node 24.24.0, pnpm 12.28.0, a frozen lockfile and strict peer checks. The lockfile checksum stayed identical. Both `pnpm typecheck` and `pnpm build` passed. Chrome 158 rendered the styled Lab at `/` under `pnpm dev` and `pnpm preview` at 1280×800 and 390×844, with no horizontal overflow or uncaught page errors. See the [development instructions](README.md#local-development).
+
+**MOR-003 acceptance · 9 December 2026.** A fresh clone of `32d9558` installed the root tools and three domain packages with the frozen lockfile. The filtered Turbo build passed all six tasks with empty caches and left the web app uninstalled and unbuilt. Both public-entry tests passed on Node 24.24.0. A separate Node consumer also called the engine using only its manifest and compiled output. Boundary probes rejected UI, renderer, HTTP and persistence imports, and the engine compiler rejected browser and Node globals. The full workspace passed `pnpm typecheck` and `pnpm build`. See [headless build and test commands](README.md#headless-combat-package).
 
 ## Gameplay Vertical Slice
 

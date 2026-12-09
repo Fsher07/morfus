@@ -40,6 +40,8 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 
 **MOR-002 acceptance · 9 December 2026.** Verified `e9b4078` on Windows x64, Node 24.24.0 and pnpm 12.28.0. Frozen install with strict peers, workspace typecheck, build and both headless engine tests passed. A plain static server served `apps/web/dist/`. Chrome 158 with software WebGL2 rendered both complete stand-ins at 1280×800, 390×844, 844×390 and 320×568. The scene submitted eight draw calls per observed redraw and zero more during each 220 ms idle sample. Standard and Low respected their pixel-ratio caps. Context restoration redrew the scene, and disabled WebGL2 displayed the DOM fallback. The lazy renderer bundle was 246 kB gzipped and triggered Vite's uncompressed chunk-size warning. R3F also emitted a Three.js clock deprecation warning. Physical-device profiling with representative assets remains at M1/M3 under V-08. See [ADR-001](docs/adr/001-combat-lab-renderer.md).
 
+**MOR-004 verification · 9 December 2026.** A fresh Windows checkout of `2bbafa1` passed a frozen, strict-peer install and `pnpm check` with Node 24.24.0 and pnpm 12.28.0. Formatting, lint, type checks, two Vitest tests, two Node public-entry tests, the production build and four Playwright smoke tests passed. On the verification branch, `69e293e` deliberately expected content version 99. Vitest reported the actual value 1, the check exited 1, and browser smoke did not run. The revert `a0ac175` restored the baseline tree and all checks passed. The workflow also passed actionlint. Hosted Actions run evidence is pending.
+
 ## Gameplay Vertical Slice
 
 | ID | Sprint | Priority | Hours | Depends on | Task and acceptance |

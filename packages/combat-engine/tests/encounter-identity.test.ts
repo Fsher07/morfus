@@ -11,6 +11,6 @@ test('an identity retains the content version it was created with', () => {
   const original = getEncounterIdentity(encounter)
   encounter.contentVersion = 2
 
-  expect(original.contentVersion).toBe(99)
+  expect(original.contentVersion).toBe(1)
   expect(getEncounterIdentity(encounter)).toEqual({ ...original, contentVersion: 2 })
 })

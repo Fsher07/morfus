@@ -8,7 +8,7 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 
 | ID | Sprint | Priority | Hours | Depends on | Task and acceptance |
 | --- | --- | --- | ---: | --- | --- |
-| MOR-001 | S0 | P0 | 7 | — | **Testing.** Initialize repo and React/Vite workspace. Clean install and dev launch work with the lockfile, shared TS configuration and base stylesheet. |
+| MOR-001 | S0 | P0 | 7 | — | **Done.** Initialize repo and React/Vite workspace. Clean install and dev launch work with the lockfile, shared TS configuration and base stylesheet. |
 | MOR-002 | S0 | P0 | 10 | MOR-001 | Configure Three.js/R3F/Drei and the first scene. Arena and readable side camera render in a standalone web build. |
 | MOR-003 | S0 | P0 | 4 | MOR-001 | Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
 | MOR-004 | S0 | P0 | 4 | MOR-001, MOR-003 | Add lint, type check, Vitest, build, and CI. A clean checkout runs the checks and a deliberately failing fixture blocks CI during setup verification. |
@@ -33,6 +33,8 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 | MOR-023 | S6 | P0 | 3 | MOR-021, MOR-022 | Deploy and smoke-test the static Combat Lab from a clean desktop and mobile session. Capture the gate in the roadmap. |
 
 **Combat Lab allocation** 25 hours per sprint, 175 hours total. Start with MOR-001 through MOR-004 and the licensed asset shortlist. Validate V-01, V-02 and V-08 against the [GDD register](gdd/GDD-v1.0.md#10-prototype-validation-register).
+
+**MOR-001 acceptance · 9 December 2026.** On Windows x64, a fresh clone of `954017d` installed from an empty pnpm store with Node 24.24.0, pnpm 12.28.0, a frozen lockfile and strict peer checks. The lockfile checksum stayed identical. Both `pnpm typecheck` and `pnpm build` passed. Chrome 158 rendered the styled Lab at `/` under `pnpm dev` and `pnpm preview` at 1280×800 and 390×844, with no horizontal overflow or uncaught page errors. See the [development instructions](README.md#local-development).
 
 ## Gameplay Vertical Slice
 

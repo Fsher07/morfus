@@ -9,7 +9,7 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 | ID | Sprint | Priority | Hours | Depends on | Task and acceptance |
 | --- | --- | --- | ---: | --- | --- |
 | MOR-001 | S0 | P0 | 7 | — | **Done.** Initialize repo and React/Vite workspace. Clean install and dev launch work with the lockfile, shared TS configuration and base stylesheet. |
-| MOR-002 | S0 | P0 | 10 | MOR-001 | **Testing.** Configure Three.js/R3F/Drei and the first scene. Arena and readable side camera render in a standalone web build. |
+| MOR-002 | S0 | P0 | 10 | MOR-001 | **Done.** Configure Three.js/R3F/Drei and the first scene. Arena and readable side camera render in a standalone web build. |
 | MOR-003 | S0 | P0 | 4 | MOR-001 | **Done.** Scaffold the headless combat package and link it to the workspace. It builds separately and has no browser, renderer or persistence import. |
 | MOR-004 | S0 | P0 | 4 | MOR-001, MOR-003 | Add lint, type check, Vitest, build, and CI. A clean checkout runs the checks and a deliberately failing fixture blocks CI during setup verification. |
 | MOR-005 | S1 | P0 | 9 | MOR-001 | Shortlist assets and inspect a licensed humanoid rig and animation set in Blender. Record license, fit, dependencies and known limitations. |
@@ -37,6 +37,8 @@ Each row can become a GitHub issue using its ID and title. Estimates are working
 **MOR-001 acceptance · 9 December 2026.** On Windows x64, a fresh clone of `954017d` installed from an empty pnpm store with Node 24.24.0, pnpm 12.28.0, a frozen lockfile and strict peer checks. The lockfile checksum stayed identical. Both `pnpm typecheck` and `pnpm build` passed. Chrome 158 rendered the styled Lab at `/` under `pnpm dev` and `pnpm preview` at 1280×800 and 390×844, with no horizontal overflow or uncaught page errors. See the [development instructions](README.md#local-development).
 
 **MOR-003 acceptance · 9 December 2026.** A fresh clone of `32d9558` installed the root tools and three domain packages with the frozen lockfile. The filtered Turbo build passed all six tasks with empty caches and left the web app uninstalled and unbuilt. Both public-entry tests passed on Node 24.24.0. A separate Node consumer also called the engine using only its manifest and compiled output. Boundary probes rejected UI, renderer, HTTP and persistence imports, and the engine compiler rejected browser and Node globals. The full workspace passed `pnpm typecheck` and `pnpm build`. See [headless build and test commands](README.md#headless-combat-package).
+
+**MOR-002 acceptance · 9 December 2026.** Verified `e9b4078` on Windows x64, Node 24.24.0 and pnpm 12.28.0. Frozen install with strict peers, workspace typecheck, build and both headless engine tests passed. A plain static server served `apps/web/dist/`. Chrome 158 with software WebGL2 rendered both complete stand-ins at 1280×800, 390×844, 844×390 and 320×568. The scene submitted eight draw calls per observed redraw and zero more during each 220 ms idle sample. Standard and Low respected their pixel-ratio caps. Context restoration redrew the scene, and disabled WebGL2 displayed the DOM fallback. The lazy renderer bundle was 246 kB gzipped and triggered Vite's uncompressed chunk-size warning. R3F also emitted a Three.js clock deprecation warning. Physical-device profiling with representative assets remains at M1/M3 under V-08. See [ADR-001](docs/adr/001-combat-lab-renderer.md).
 
 ## Gameplay Vertical Slice
 

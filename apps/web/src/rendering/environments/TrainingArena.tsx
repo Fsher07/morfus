@@ -25,7 +25,7 @@ function makeArcadeBay() {
 
 function makeTrainingArena() {
   const model = new GeometryBatch()
-  model.add(new BoxGeometry(46, 0.2, 48), '#caac82', 0, -0.1)
+  model.add(new BoxGeometry(46, 0.2, 34), '#caac82', 0, -0.1, 4.5)
   for (const radius of [3.48, 3.57]) {
     const line = new RingGeometry(radius, radius + 0.024, 96)
     model.add(line.rotateX(-Math.PI / 2), '#9e815e', 0, 0.007)

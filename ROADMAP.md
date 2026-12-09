@@ -32,7 +32,7 @@ Use one-week sprints with a playable or verifiable deliverable. Keep the active 
 
 ## Weekly sprint sequence
 
-**Sprint 0 checkpoint · 9 December 2026.** The workspace installs from its lockfile, the static arena frames both stand-ins at desktop and phone sizes, and the headless engine runs independently in Node. The clean-checkout quality checks and deliberate local test-failure exercise passed. MOR-004 is in Testing pending hosted GitHub Actions evidence. The next planned milestone is M1, beginning with licensed rig and clip selection under MOR-005. See the [Sprint 0 acceptance records](BACKLOG.md#combat-lab).
+**Sprint 0 complete · 9 December 2026.** All four P0 tasks met the M0 exit gate. A clean checkout installs from the lockfile, builds the standalone arena and passes the quality checks. The camera frames both stand-ins at desktop and phone viewport sizes, and the combat engine runs independently in Node. GitHub Actions failed on a deliberately incorrect test and passed after its correction. M1 starts with licensed rig and clip selection under MOR-005. Physical-device profiling remains part of the M1/M3 gates. [Sprint 0 acceptance records](BACKLOG.md#combat-lab)
 
 | Sprint | Week | Milestone | Work and demo |
 | --- | --- | --- | --- |
